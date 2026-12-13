@@ -3,47 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <title>问薪无愧 技术支持</title>
 <style>
-  :root { --paper: #f7f6ee; --ink: #1f2a24; --muted: #5d685f; --green: #24503d; --line: #dedbcc; }
-  @media (prefers-color-scheme: dark) { :root { --paper: #161a17; --ink: #e9ece6; --muted: #a6b0a7; --green: #93d1a6; --line: #2c332d; } }
-  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.75 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; }
-  main { max-width: 680px; margin: 0 auto; padding: 40px 20px 64px; }
-  h1 { font-size: 28px; margin: 0 0 4px; color: var(--green); }
-  h2 { font-size: 19px; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--line); }
-  h3 { font-size: 16px; margin: 20px 0 4px; }
-  p, li { color: var(--ink); }
-  .meta { color: var(--muted); margin: 0 0 24px; }
-  a { color: var(--green); }
-  ul { padding-left: 1.2em; }
+  :root { color-scheme: light dark; --paper: #f7f6ee; --ink: #1f2a24; --muted: #53645b; --green: #24503d; --line: #d9d7c7; --wash: #e6eee5; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #161a17; --ink: #e9ece6; --muted: #adb9ae; --green: #a3dbba; --line: #414c43; --wash: #233329; } }
+  body { margin: 0; overflow-wrap: anywhere; color: var(--ink); background: var(--paper); font: 1rem/1.78 -apple-system, "PingFang SC", "Hiragino Sans GB", sans-serif; }
+  main { max-width: 42rem; margin: auto; padding: clamp(1.25rem, 5vw, 3rem) 1.25rem 3rem; }
+  h1 { font-size: 1.75rem; margin: 0 0 .5rem; color: var(--green); }
+  h2 { font-size: 1.25rem; margin: 2rem 0 .5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  h3 { font-size: 1.05rem; margin: 1.5rem 0 .25rem; color: var(--green); }
+  p { margin: .5rem 0 1rem; }
+  .meta, footer { color: var(--muted); font-size: .9375rem; }
+  footer { margin-top: 2.5rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+  nav { display: flex; flex-wrap: wrap; gap: .15rem 1.15rem; padding: .5rem 1rem; border-radius: .875rem; background: var(--wash); }
+  nav a { padding: .45rem 0; }
+  a { color: var(--green); text-underline-offset: .21em; }
+  a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+  :target { scroll-margin-top: 1rem; }
+  @media print { nav, footer { display: none; } h2, h3 { break-after: avoid; } }
 </style>
 </head>
 <body>
-<main>
+<main id="top">
   <h1>问薪无愧 技术支持</h1>
   <p class="meta">把上班的每一秒，换算成收入 · <a href="privacy.html">隐私政策</a></p>
 
   <p>问薪无愧按你填写的薪资和排班，实时估算今天已经赚了多少，并为摸鱼、加班分别计时，还能把收入按比例模拟存进你的愿望。支持 iPhone（iOS 17 及以上）和 Mac（macOS 13 及以上）。</p>
 
-  <h2>联系我们</h2>
-  <p>遇到问题或有建议，请发邮件至 <a href="mailto:njl18908019277@outlook.com">njl18908019277@outlook.com</a>。请写明你使用的设备和系统版本，以及问题出现的步骤。</p>
+  <nav aria-label="常见问题目录"><a href="#update">更新应用</a><a href="#sync">iCloud 同步</a><a href="#saving">保存失败</a><a href="#mac">Mac 挂件</a><a href="#phone">锁屏倒计时</a><a href="#contact">联系我们</a></nav>
+
+  <h2 id="contact">联系我们</h2>
+  <p>遇到问题或有建议，请发邮件至 <a href="mailto:njl18908019277@outlook.com">njl18908019277@outlook.com</a>。请写明你使用的设备类型、系统和应用版本，以及问题出现的步骤。请遮住截图上的私人信息，不要发送账本或密码。</p>
+  <p>你的邮箱地址和来信内容仅用于处理支持问题。除邮件服务商外，只有开发者本人可以查看来信。支持邮件目前没有固定的删除期限。如需查阅、更正或删除支持邮件，请通过上述邮箱联系开发者。开发者核实请求后可以删除相关邮件。</p>
 
   <h2>常见问题</h2>
 
+  <h3 id="update">怎样更新问薪无愧？</h3>
+  <p>打开<a href="https://apps.apple.com/app/id6826341883">问薪无愧的 App Store 页面</a>，如果显示“更新”，点按即可。无需先删除应用。旧版 Mac 1.1 和 iPhone 1.1.1 没有应用内更新提醒，请直接在商店查看。</p>
+  <p>从 1.2 商店版起，完成首次设置且记账未暂停时，打开应用会按需检查更新。检查成功后通常 24 小时内不再自动查询。看到新版本提示时可以点“稍后提醒”继续使用。同一新版本通常三天内不再自动提醒。</p>
+  <p>想立即检查时，请在 iPhone 的“设置”页或 Mac 菜单栏的杯子菜单中选择“检查 App 更新”。网络不可用或暂时无法确认时，自动检查会安静退出，你仍可正常记账。版本和可下载时间可能因平台、系统和商店地区而异。<a href="privacy.html#updates">了解版本检查会发送什么</a>。</p>
+
   <h3>金额是怎么算出来的？</h3>
-  <p>按你在“薪资与排班”中填写的月薪或时薪、上下班时间和午休，把收入摊到每一秒。所有收入金额都是估算，金额以 ¥ 显示，仅供参考，不代表实际发放的工资。</p>
+  <p>按月薪或时薪、上下班时间和不计薪的午休估算收入。摸鱼所得已含在正常收入中，加班报酬按你的选择另算。金额统一以人民币元（¥）显示，不会按所在地区自动换算，仅供参考。</p>
 
-  <h3>怎样在 iPhone 和 Mac 之间同步？</h3>
-  <p>两台设备登录同一个 Apple 账户，并分别打开同步：iPhone 上在“设置 → iCloud 同步”；Mac 上在设置窗口侧边栏的“iCloud 同步”。记录保存在你自己的 iCloud 私有空间，开发者看不到。</p>
+  <h3>在海外怎样设置排班？</h3>
+  <p>在“薪资与排班”核对工作所在地的时区。1.2 版首次设置可选“按每周排班，自选加班报酬”，填写加班时薪或选择其他方式。需要中国大陆节假日和调休时可选对应预设。点“先看全部选项”可调整工作日和假期。已保存的排班不会随旅行或系统时区变化自动修改。</p>
+  <p>如果系统用逗号作小数点，可以填 15000,50 或 15000.50。遇到 15,000 这类容易混淆的金额，如果想填一万五千元，请写 15000。十五元可写 15.00。</p>
 
-  <h3>锁屏和灵动岛上看不到下班倒计时？</h3>
-  <p>请在 App 的设置中打开“锁屏显示下班倒计时”，并在 iPhone 的“设置 → 问薪无愧”中允许“实时活动”。上班时间打开一次 App 后就会显示。摸鱼、加班开始后总会显示计时。</p>
+  <h3 id="sync">怎样在 iPhone 和 Mac 之间同步？</h3>
+  <p>请在两台设备上登录同一个 Apple 账户，在 iPhone 的设置页和 Mac 的设置窗口侧边栏分别打开“iCloud 同步”。默认只在本机记账。开启后，记录也会保存到你的 iCloud 私有空间。如遇确认提示，请核实系统账户，再决定保留哪份记录。网络不稳定时请稍后回到 App 检查同步状态。关闭同步会保留本机和云端已有的记录。</p>
+  <h3>换了 iCloud 账户或想清理记录？</h3>
+  <p>换账户会暂停已绑定账本的同步，本机记录仍可见。要清理云端，先在每台设备上关闭同步并确认保存，再查看系统的 iCloud 储存空间管理。重新开启同步可能再次上传本地记录。请先了解<a href="privacy.html#delete">记录保留与清理</a>。</p>
+  <h3 id="saving">保存失败或提示时间异常怎么办？</h3>
+  <p>存储空间不足时，先在本机释放空间再重试。若关闭同步的设置未保存，请点“重试保存关闭设置”。不要为了重试而重新开启同步，也不要清空数据目录。</p>
+  <p>设备时间异常时请先校准两台设备的系统时间。若同步记录检查超时，记账会保持暂停。等另一台设备完成同步，再阅读“以当前时间为准”的提示，确认需要撤销的记录后重试。</p>
 
-  <h3>Mac 版在哪里打开设置？</h3>
+  <h3>提示记录发生变化或同一设备有两份历史怎么办？</h3>
+  <p>选择保留哪份记录时，如果数据有变化，请先在两边核对最新记录再重新选择。若提示同一设备的历史不一致，可能与恢复旧备份或旧版校时有关。请保留双方的记录，核对系统时间和应用版本，不要清空或手动覆盖数据目录。仍有冲突时可联系支持，只需提供版本、操作步骤和已遮挡个人信息的提示文字。</p>
+
+  <h3>升级后，小麋鹿变成了写实版，怎样换回去？</h3>
+  <p>如果升级前这台设备选的是小麋鹿，1.2 会把全景或近景自动切换为写实。其他搭子保持原样。</p>
+  <p>在 iPhone 上打开“设置 → 外观”，在 Mac 上打开“挂件外观”。在“展示形式”中选回“全景”或“近景”即可。自动切换只发生一次，每台设备都会记住你之后的选择。</p>
+
+  <h3>怎样固定小麋鹿的姿势？</h3>
+  <p>在 1.2 版的“外观”（Mac 为“挂件外观”）中选择“小麋鹿”和“写实”。选中工作、摸鱼或加班，再点喜欢的姿势即可固定，再点一次恢复轮换。每台设备可以单独设置，固定姿势不通过 iCloud 同步。</p>
+
+  <h3 id="phone">锁屏和灵动岛上看不到下班倒计时？</h3>
+  <p>请在 iPhone 系统设置中允许问薪无愧使用“实时活动”，在 App 内打开“锁屏显示下班倒计时”，上班期间回到 App。手动开始的摸鱼、加班计时独立于倒计时开关。预先勾选的假期加班计入估算，不会单独启动实时活动。</p>
+  <p>系统限制单次实时活动的持续时间。长班次或加班跨过约 8 小时时，请把 App 切回前台刷新。锁屏计时消失时，可以在“今日”和“工作记录”核对会话是否仍在进行。</p>
+
+  <h3 id="mac">Mac 版在哪里打开设置？</h3>
   <p>Mac 版没有 Dock 图标，它在菜单栏和桌面挂件中运行。点菜单栏上的杯子图标，可以打开薪资与排班、愿望清单、工作记录和挂件外观，它们都在同一个设置窗口里。</p>
 
+  <h3>外接显示器断开后找不到挂件？</h3>
+  <p>先点菜单栏的杯子图标，确认挂件已显示。1.2 版会在可用屏幕上留出可拖动区域。未重新拖放时，接回原显示器可尝试恢复原位。想回到主屏，请选“重置挂件位置”。</p>
+  <h3>如何设置 Mac 登录时启动？</h3>
+  <p>在 1.2 版“挂件外观”的“启动”中打开或关闭“登录时启动”。默认关闭。若系统要求允许，或关闭后仍显示开启，请到 Mac 的“系统设置 → 通用 → 登录项”核对，具体名称可能随系统版本变化。</p>
+  <h3>如何关闭节假日自动更新？</h3>
+  <p>在“薪资与排班”的中国大陆节假日设置中关闭自动检查，仍可按需手动更新。这个开关只影响日历。<a href="privacy.html#calendar">查看日历数据来源</a>。</p>
   <h3>不想让别人看到金额？</h3>
-  <p>打开“隐藏金额”：iPhone 上，今日、愿望、记录、小组件和锁屏上的金额会被遮住；Mac 上，挂件、愿望和工作记录中的金额会被遮住。Mac 也可以直接在菜单栏中切换。</p>
+  <p>在设置中打开“隐藏金额”，Mac 也可以在菜单栏切换。今日、挂件、愿望和记录等页面会遮住金额。薪资设置中的数值、计时、愿望名称和分配比例仍可能可见。小组件和锁屏更新可能有延迟，共享屏幕前请先核对实际显示。隐藏金额不会删除或加密账本。</p>
+  <footer><a href="#top">回到顶部</a>　·　<a href="privacy.html">隐私政策</a></footer>
 </main>
 </body>
 </html>
